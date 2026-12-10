@@ -1,0 +1,12 @@
+{% extends "shop/base.html" %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<h1>Заказы</h1>
+<form class="toolbar" method="get"><select name="status" aria-label="Статус"><option value="">Все статусы</option>
+ {% for k, v in statuses %}<option value="{{ k }}" {% if status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select><button class="btn sec">Показать</button></form>
+{% if page.object_list %}<div class="wrap"><table><tr><th>№</th><th>Дата</th><th>Покупатель</th><th>Статус</th><th class="num">Сумма</th><th></th></tr>
+{% for o in page %}<tr><td>{{ o.pk }}</td><td>{{ o.created|date:"d.m.Y H:i" }}</td><td>{{ o.customer.first_name|default:o.customer.username }}</td><td>{% include "shop/_status.html" %}</td>
+ <td class="num">{{ o.total_sum|floatformat:"0g" }} ₸</td><td><a href="{% url 'order_detail' o.pk %}">Открыть</a></td></tr>{% endfor %}</table></div>
+{% include "shop/_pager.html" with qs="status="|add:status %}
+{% else %}<div class="card empty">Заказов нет.</div>{% endif %}
+{% endblock %}

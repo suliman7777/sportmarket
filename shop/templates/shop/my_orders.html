@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% if orders %}<div class="wrap"><table><tr><th>№</th><th>Дата</th><th>Статус</th><th class="num">Сумма</th><th></th></tr>
+{% for o in orders %}<tr><td>{{ o.pk }}</td><td>{{ o.created|date:"d.m.Y H:i" }}</td><td>{% include "shop/_status.html" %}</td>
+ <td class="num">{{ o.total_sum|floatformat:"0g" }} ₸</td><td><a href="{% url 'order_detail' o.pk %}">Подробнее</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Заказов пока нет. <a href="{% url 'catalog' %}">Перейти в каталог</a></div>{% endif %}
+{% endblock %}

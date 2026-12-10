@@ -1,0 +1,16 @@
+{% extends "shop/base.html" %}
+{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1><p class="lead">Пользователи, роли и общая картина магазина.</p>
+<div class="grid g4">
+ <div class="card stat"><b>{{ customers }}</b><span>покупателей</span></div>
+ <div class="card stat"><b>{{ managers }}</b><span>менеджеров</span></div>
+ <div class="card stat"><b>{{ admins }}</b><span>администраторов</span></div>
+ <div class="card stat"><b>{{ products }}</b><span>товаров</span></div>
+ <div class="card stat"><b>{{ orders }}</b><span>заказов</span></div>
+ <div class="card stat"><b>{{ total|floatformat:"0g" }} ₸</b><span>сумма заказов без отменённых</span></div></div>
+<div class="actions" style="margin:22px 0"><a class="btn" href="{% url 'user_new' %}">+ Новый пользователь</a><a class="btn sec" href="{% url 'user_list' %}">Все пользователи</a>
+ <a class="btn sec" href="/django-admin/">Служебная админка Django</a></div>
+<h2>Недавно зарегистрированы</h2>
+<div class="wrap"><table>{% for u in latest_users %}<tr><td><a href="{% url 'user_edit' u.pk %}">{{ u.username }}</a></td><td>{{ u.profile.get_role_display }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

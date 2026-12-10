@@ -1,0 +1,20 @@
+{% extends "shop/base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if lines %}
+<div class="wrap"><table><tr><th>Товар</th><th class="num">Цена</th><th>Кол-во</th><th class="num">Сумма</th><th></th></tr>
+{% for l in lines %}<tr><td><a href="{% url 'product_detail' l.product.pk %}">{{ l.product.name }}</a>{% if not l.ok %} <span class="tag bad">нет в наличии</span>{% endif %}</td>
+ <td class="num">{{ l.product.price|floatformat:"0g" }} ₸</td>
+ <td><form method="post" action="{% url 'cart_set' l.product.pk %}" class="actions">{% csrf_token %}
+  <input class="cartqty" type="number" name="qty" value="{{ l.qty }}" min="0" max="{{ l.product.stock }}" aria-label="Количество"><button class="btn sec sm">Обновить</button></form></td>
+ <td class="num">{{ l.subtotal|floatformat:"0g" }} ₸</td>
+ <td><form method="post" action="{% url 'cart_remove' l.product.pk %}">{% csrf_token %}<button class="btn bad sm">Убрать</button></form></td></tr>{% endfor %}</table></div>
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+ <span class="total">Итого: {{ total|floatformat:"0g" }} ₸</span><span class="sp" style="flex:1"></span>
+ {% if user.is_authenticated %}
+ <form method="post" action="{% url 'checkout' %}">{% csrf_token %}<button class="btn">Оформить заказ</button></form>
+ {% else %}<a class="btn" href="{% url 'login' %}?next={% url 'cart' %}">Войдите, чтобы оформить</a>{% endif %}
+</div>
+{% else %}<div class="card empty">В корзине пока пусто. <a href="{% url 'catalog' %}">Выбрать товары</a></div>{% endif %}
+{% endblock %}

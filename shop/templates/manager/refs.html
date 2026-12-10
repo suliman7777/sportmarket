@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1 style="margin:0">{{ title }}</h1><span class="sp"></span><a class="btn" href="{% url new_url %}">+ Добавить</a></div>
+{% if object_list %}<div class="wrap"><table>{% for o in object_list %}<tr><td>{{ o.name }}</td><td>{{ o.details }}</td>
+<td class="num"><a class="btn sec sm" href="{% if edit_url == 'category_edit' %}{% url 'category_edit' o.pk %}{% else %}{% url 'supplier_edit' o.pk %}{% endif %}">Изменить</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Список пуст.</div>{% endif %}
+{% endblock %}

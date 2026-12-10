@@ -1,0 +1,11 @@
+{% extends "shop/base.html" %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+<h1>Отчёты</h1><p class="lead">Заказы в обработке и выполненные; отменённые не учитываются.</p>
+<h2>Продажи по товарам</h2>
+{% if sales %}<div class="wrap"><table><tr><th>Товар</th><th class="num">Продано, шт.</th><th class="num">Выручка</th></tr>
+{% for p in sales %}<tr><td>{{ p.name }}</td><td class="num">{{ p.sold }}</td><td class="num">{{ p.income|floatformat:"0g" }} ₸</td></tr>{% endfor %}</table></div>{% else %}<div class="card empty">Продаж пока нет.</div>{% endif %}
+<h2>Остаток {{ limit }} шт. и меньше</h2>
+{% if low %}<div class="wrap"><table><tr><th>Товар</th><th>Категория</th><th class="num">Остаток</th></tr>
+{% for p in low %}<tr><td><a href="{% url 'product_edit' p.pk %}">{{ p.name }}</a></td><td>{{ p.category }}</td><td class="num"><span class="tag {% if p.stock == 0 %}bad{% else %}warn{% endif %}">{{ p.stock }}</span></td></tr>{% endfor %}</table></div>{% else %}<div class="card empty">Все товары в достаточном количестве.</div>{% endif %}
+{% endblock %}

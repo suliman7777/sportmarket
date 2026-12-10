@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+{% block title %}Заказ №{{ order.pk }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{% if is_staff %}{% url 'manager_orders' %}{% else %}{% url 'my_orders' %}{% endif %}">← К списку заказов</a></div>
+<h1>Заказ №{{ order.pk }} {% with o=order %}{% include "shop/_status.html" %}{% endwith %}</h1>
+<p class="lead">{{ order.created|date:"d.m.Y H:i" }} · покупатель: {{ order.customer.first_name|default:order.customer.username }}
+{% if order.address %} · доставка: {{ order.address }}{% endif %}{% if order.employee %} · обработал: {{ order.employee.first_name|default:order.employee.username }}{% endif %}</p>
+<div class="wrap"><table><tr><th>Товар</th><th class="num">Цена</th><th class="num">Кол-во</th><th class="num">Сумма</th></tr>
+{% for i in items %}<tr><td>{{ i.product.name }}</td><td class="num">{{ i.unit_price|floatformat:"0g" }} ₸</td><td class="num">{{ i.quantity }}</td><td class="num">{{ i.subtotal|floatformat:"0g" }} ₸</td></tr>{% endfor %}
+<tr><td colspan="3" class="num"><b>Итого</b></td><td class="num"><b>{{ order.total|floatformat:"0g" }} ₸</b></td></tr></table></div>
+{% if order.status == 'pending' %}<div class="actions" style="margin-top:16px">
+ {% if is_staff %}<form method="post" action="{% url 'order_action' order.pk 'complete' %}">{% csrf_token %}<button class="btn ok">Отметить выполненным</button></form>{% endif %}
+ <form method="post" action="{% url 'order_action' order.pk 'cancel' %}">{% csrf_token %}<button class="btn bad">Отменить заказ</button></form></div>
+{% elif order.status == 'completed' and is_staff %}<p class="lead" style="margin-top:16px">Заказ выполнен.</p>{% endif %}
+{% endblock %}

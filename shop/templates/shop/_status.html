@@ -1,0 +1,1 @@
+<span class="tag {% if o.status == 'completed' %}ok{% elif o.status == 'pending' %}warn{% else %}bad{% endif %}">{{ o.get_status_display }}</span>

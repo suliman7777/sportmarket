@@ -1,0 +1,16 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{% url 'catalog' %}">← В каталог</a></div>
+<div class="card two" style="--h:{{ product.hue }}">
+ <div class="tile" style="height:260px;border-radius:8px;font-size:96px">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}{{ product.name|slice:":1" }}{% endif %}</div>
+ <div><span class="cat">{{ product.category }}</span><h1>{{ product.name }}</h1>
+  <div class="price" style="font-size:28px;margin:8px 0">{{ product.price|floatformat:"0g" }} ₸</div>
+  <p>{{ product.description|default:"Описание пока не добавлено." }}</p>
+  {% if product.stock == 0 %}<span class="tag bad">Нет в наличии</span>
+  {% else %}<p><span class="tag ok">В наличии: {{ product.stock }} шт.</span></p>
+  <form method="post" action="{% url 'cart_add' product.pk %}" class="actions">{% csrf_token %}
+   <input class="cartqty" type="number" name="qty" value="1" min="1" max="{{ product.stock }}" aria-label="Количество">
+   <button class="btn">Добавить в корзину</button></form>{% endif %}
+ </div></div>
+{% endblock %}

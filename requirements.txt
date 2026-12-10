@@ -1,0 +1,4 @@
+Django>=4.2,<6
+# Только если захотите подключить SQL Server (см. README):
+# mssql-django
+# pyodbc

@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% block title %}Обзор менеджера{% endblock %}
+{% block content %}
+<h1>Рабочее место менеджера</h1><p class="lead">Заказы, склад и каталог — всё в одном месте.</p>
+<div class="grid g4">
+ <div class="card stat"><b>{{ pending_count }}</b><span>заказов ждут обработки</span></div>
+ <div class="card stat {% if low_count %}warn{% endif %}"><b>{{ low_count }}</b><span>товаров заканчивается</span></div>
+ <div class="card stat"><b>{{ revenue|floatformat:"0g" }} ₸</b><span>выручка по выполненным</span></div>
+ <div class="card stat"><b>{{ products_count }}</b><span>товаров в каталоге</span></div></div>
+<div class="two">
+ <div><h2>Новые заказы</h2>
+ {% if pending %}<div class="wrap"><table>{% for o in pending %}<tr><td><a href="{% url 'order_detail' o.pk %}">№{{ o.pk }}</a></td><td>{{ o.customer.first_name|default:o.customer.username }}</td><td class="num">{{ o.total_sum|floatformat:"0g" }} ₸</td></tr>{% endfor %}</table></div>
+ <p><a href="{% url 'manager_orders' %}?status=pending">Все заказы в обработке</a></p>{% else %}<div class="card empty">Новых заказов нет.</div>{% endif %}</div>
+ <div><h2>Заканчивается на складе</h2>
+ {% if low %}<div class="wrap"><table>{% for p in low %}<tr><td><a href="{% url 'product_edit' p.pk %}">{{ p.name }}</a></td><td class="num"><span class="tag {% if p.stock == 0 %}bad{% else %}warn{% endif %}">{{ p.stock }} шт.</span></td></tr>{% endfor %}</table></div>
+ <p><a href="{% url 'manager_products' %}?f=low">Весь список</a></p>{% else %}<div class="card empty">Всё в достатке.</div>{% endif %}</div></div>
+{% endblock %}

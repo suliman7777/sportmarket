@@ -1,0 +1,4 @@
+{% extends "shop/base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}<h1>Профиль</h1><p class="lead">Логин: {{ user.username }} · роль: {{ user.profile.get_role_display }}</p>
+<div class="card form"><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button class="btn">Сохранить</button></form></div>{% endblock %}

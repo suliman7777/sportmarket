@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}
+{% block title %}Нет доступа{% endblock %}
+{% block content %}<div class="card center"><h1>Нет доступа</h1>
+<p class="lead">У вашей роли нет прав на эту страницу.</p>
+<a class="btn" href="{% url 'after_login' %}">На главную</a></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+<h1>Товары</h1>
+<form class="toolbar" method="get">
+ <input type="search" name="q" value="{{ q }}" placeholder="Название" aria-label="Поиск">
+ <select name="f" aria-label="Фильтр"><option value="">Все</option><option value="low" {% if f == 'low' %}selected{% endif %}>Заканчиваются</option><option value="hidden" {% if f == 'hidden' %}selected{% endif %}>Скрытые</option></select>
+ <button class="btn sec">Найти</button><span class="sp"></span><a class="btn" href="{% url 'product_new' %}">+ Новый товар</a></form>
+{% if object_list %}<div class="wrap"><table><tr><th>Название</th><th>Категория</th><th class="num">Цена</th><th class="num">Остаток</th><th>Статус</th><th></th></tr>
+{% for p in object_list %}<tr><td>{{ p.name }}</td><td>{{ p.category }}</td><td class="num">{{ p.price|floatformat:"0g" }} ₸</td>
+ <td class="num"><span class="tag {% if p.stock == 0 %}bad{% elif p.is_low %}warn{% endif %}">{{ p.stock }}</span></td>
+ <td>{% if p.is_active %}<span class="tag ok">В каталоге</span>{% else %}<span class="tag">Скрыт</span>{% endif %}</td>
+ <td><div class="actions"><a class="btn sec sm" href="{% url 'product_edit' p.pk %}">Изменить</a>
+ <form method="post" action="{% url 'product_toggle' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sec sm">{% if p.is_active %}Скрыть{% else %}Показать{% endif %}</button></form></div></td></tr>{% endfor %}</table></div>
+{% with page=page_obj %}{% include "shop/_pager.html" %}{% endwith %}
+{% else %}<div class="card empty">Товаров не найдено.</div>{% endif %}
+{% endblock %}

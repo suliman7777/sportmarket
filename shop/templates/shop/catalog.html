@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+{% block title %}Каталог · Спорт-Маркет{% endblock %}
+{% block content %}
+<h1>Каталог</h1><p class="lead">Спортивные товары для тренировок и отдыха.</p>
+<form class="toolbar" method="get">
+ <input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию" aria-label="Поиск">
+ <select name="category" aria-label="Категория"><option value="">Все категории</option>
+  {% for c in categories %}<option value="{{ c.id }}" {% if cat == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+ <select name="sort" aria-label="Сортировка">
+  <option value="name" {% if sort == 'name' %}selected{% endif %}>По названию</option>
+  <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Сначала дешёвые</option>
+  <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Сначала дорогие</option></select>
+ <label><input type="checkbox" name="in_stock" value="1" {% if in_stock %}checked{% endif %}> Только в наличии</label>
+ <button class="btn">Найти</button>
+ {% if q or cat or in_stock %}<a href="{% url 'catalog' %}">Сбросить</a>{% endif %}
+</form>
+{% if page.object_list %}
+<div class="grid g3">{% for p in page %}
+ <div class="card product" style="--h:{{ p.hue }}">
+  <a href="{% url 'product_detail' p.pk %}" class="tile" aria-hidden="true">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}{{ p.name|slice:":1" }}{% endif %}</a>
+  <div class="body"><span class="cat">{{ p.category }}</span>
+   <h3><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></h3>
+   <div class="price">{{ p.price|floatformat:"0g" }} ₸</div>
+   {% if p.stock == 0 %}<span class="tag bad">Нет в наличии</span>
+   {% else %}<form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn sm">В корзину</button>{% if p.is_low %}<span class="tag warn">Осталось {{ p.stock }}</span>{% endif %}</form>{% endif %}
+  </div></div>{% endfor %}</div>
+{% include "shop/_pager.html" %}
+{% else %}<div class="card empty">Ничего не найдено. Попробуйте изменить поиск или <a href="{% url 'catalog' %}">сбросить фильтры</a>.</div>{% endif %}
+{% endblock %}

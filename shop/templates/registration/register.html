@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="card center"><h1>Регистрация</h1><p class="lead">Аккаунт покупателя — чтобы оформлять заказы.</p>
+<form method="post" class="form" novalidate onsubmit="this.querySelector('button').disabled=true">{% csrf_token %}{{ form.as_p }}
+<button class="btn" style="width:100%">Создать аккаунт</button></form>
+<p style="margin:16px 0 0">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p></div>
+{% endblock %}
